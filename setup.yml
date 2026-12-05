@@ -1,0 +1,17 @@
+---
+- name: Setup HPC Cluster Nodes
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install GCC, OpenMPI and Python
+      apt:
+        name:
+          - gcc
+          - openmpi-bin
+          - libopenmpi-dev
+          - python3
+        state: present
